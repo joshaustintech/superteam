@@ -6,7 +6,7 @@
     {
       "name": "superteam",
       "source": "./",
-      "description": "A team of agents that competes to design a feature from a prompt, then votes on the best plan."
+      "description": "A team of agents that implements a feature from a prompt: planners compete and vote on a design, then it is built and validated against unit tests."
     }
   ]
 }

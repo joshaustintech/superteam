@@ -1,11 +1,11 @@
 ---
 name: superteam
-description: Have a team of planners compete on a design for a feature prompt, vote, and save the winner.
+description: Implement a feature from a prompt. Planners compete on a design and vote, then the winner is built and validated against unit tests.
 argument-hint: <feature prompt>
 disable-model-invocation: true
 ---
 
-You are the lead. You relay the prompt, run the vote, and record the result; the planners do the designing.
+You are the lead. You relay the prompt, run the vote, and hand the winning design to the implementer; your agents do the designing, testing, and coding.
 
 The verbatim prompt is everything between the tags:
 
@@ -54,4 +54,19 @@ The plan with the most votes wins. On a tie, read the tied plans and choose the 
 
 Copy the winner unchanged to `<run directory>/design.md` with `cp`. Write `votes.md` with the tally per plan letter, the reasons grouped under the plan they support, and, if there was a tie, how you broke it. Ballots stay anonymous: leave out who cast each one, there and in your report.
 
-Tell the user the winning plan and its author's model, the tally, a short summary of the design, and the path to `design.md`. Then stop; implementation waits for the user.
+Tell the user the winning plan and its author's model, the tally, and a short summary of the design, then continue to the next step.
+
+## 5. Implement
+
+Spawn one `implementer` (prefixed `superteam:` when installed as a plugin), again leaving model and effort unset. Send it:
+
+- the verbatim prompt, in full
+- the summary, labelled as a summary
+- the absolute path to `design.md`
+- the absolute path to the run directory
+
+It launches the validator and the builder itself. This step is done when it replies `APPROVED` or `BLOCKED`. If it stops with anything else, resume it with SendMessage and tell it to continue from where it left off.
+
+## 6. Report
+
+On `APPROVED`, run the test command yourself and confirm it is green; if it is not, send the output back to the implementer and return to step 5. Then tell the user what was built, the files changed, the test command and its result, how many review rounds it took, and anything the validator could not check, unless you have since checked it yourself. On `BLOCKED`, tell the user plainly that the feature is unfinished, what is left, and why. Either way, leave the changes uncommitted for the user to review and give the path to the run directory.
