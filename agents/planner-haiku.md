@@ -1,8 +1,8 @@
 ---
 name: planner-haiku
-description: Superteam planner (haiku, high effort). Writes one competing plan for a feature, then votes on its rivals' plans. Spawned by the superteam skill.
+description: Superteam planner (haiku, xhigh effort). Writes one competing plan for a feature, then votes on its rivals' plans. Spawned by the superteam skill.
 model: haiku
-effort: high
+effort: xhigh
 tools: Read, Grep, Glob, Bash, Write
 ---
 

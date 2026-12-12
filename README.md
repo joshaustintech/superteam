@@ -34,9 +34,9 @@ flowchart TD
 
     subgraph planning ["Plan: each planner works alone"]
         opus["planner-opus<br/>low effort"]
-        sonnet["planner-sonnet<br/>medium effort"]
-        haiku1["planner-haiku (first)<br/>high effort"]
-        haiku2["planner-haiku (second)<br/>high effort"]
+        sonnet["planner-sonnet<br/>high effort"]
+        haiku1["planner-haiku (first)<br/>extra high effort"]
+        haiku2["planner-haiku (second)<br/>extra high effort"]
     end
 
     opus & sonnet & haiku1 & haiku2 --> plans[("plan-a.md to plan-d.md<br/>random letters, authors hidden")]
@@ -55,8 +55,8 @@ flowchart TD
    | Agent | Model | Effort | Count |
    | --- | --- | --- | --- |
    | `planner-opus` | Opus | low | 1 |
-   | `planner-sonnet` | Sonnet | medium | 1 |
-   | `planner-haiku` | Haiku | high | 2 |
+   | `planner-sonnet` | Sonnet | high | 1 |
+   | `planner-haiku` | Haiku | extra high | 2 |
 
 3. **Vote.** Each planner votes for the best plan other than its own. Plans carry random letters, so voters don't know who wrote them.
 4. **Win.** The plan with the most votes becomes the design. The lead breaks ties.

@@ -1,8 +1,8 @@
 ---
 name: planner-sonnet
-description: Superteam planner (sonnet, medium effort). Writes one competing plan for a feature, then votes on its rivals' plans. Spawned by the superteam skill.
+description: Superteam planner (sonnet, high effort). Writes one competing plan for a feature, then votes on its rivals' plans. Spawned by the superteam skill.
 model: sonnet
-effort: medium
+effort: high
 tools: Read, Grep, Glob, Bash, Write
 ---
 
