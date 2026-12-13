@@ -58,7 +58,7 @@ flowchart TD
 | `planner-sonnet` | Sonnet | high | 1 | Most readable code |
 | `planner-haiku` | Haiku | extra high | 2 | Making invalid state unrepresentable, at any cost |
 
-These priorities shape the plans only. When voting, every planner uses the same criteria: fidelity to the prompt, correctness, completeness, and simplicity.
+These priorities shape the plans only. When voting, every planner uses the same criteria: fidelity to the prompt, correctness, completeness, and avoiding unnecessary complexity.
 
 ### 2. Build and validate
 
@@ -85,28 +85,31 @@ sequenceDiagram
             B-->>I: GREEN
             I->>V: review
             Note over V: runs the tests, reads the diff,<br/>checks prompt and design
-            alt something is missing
-                Note over V: adds or updates tests
-                V-->>I: VERDICT: CHANGES
-            else everything is done
+            alt blocking problem found
+                Note over V: adds or edits tests,<br/>confirms they are red
+                V-->>I: VERDICT: CHANGES<br/>message + red tests
+            else no blocking problems
+                Note over V: writes review-notes.md
                 V-->>I: VERDICT: APPROVED
             end
         end
     end
 
-    I-->>L: APPROVED, or BLOCKED if progress stops
+    I-->>L: APPROVED, or BLOCKED if an agent can't run
     Note over L: on APPROVED, reruns the tests<br/>then reports to you
 ```
 
 | Agent | Model | Effort | Role |
 | --- | --- | --- | --- |
 | `implementer` | Haiku | medium | Launches the other two and relays every message between them |
-| `validator` | Opus | medium | Writes the unit tests and decides when the work is done |
+| `validator` | Opus | low | Writes the unit tests, decides when the work is done, and leaves notes for code reviewers |
 | `builder` | Sonnet | high | Writes the code until the tests pass |
 
-Each arrow from the implementer to the validator or builder launches a new agent, and `validation.md` carries the history from one to the next. Passing tests alone don't finish the run: the validator has to agree that your prompt is implemented in full, according to the design.
+The implementer stays active for the whole loop. The validator and builder don't: each arrow to one of them launches a fresh instance, which does that one job, replies, and stops. `validation.md` carries the history from one to the next. Passing tests alone don't finish the run: the validator has to agree that your prompt is implemented in full, according to the design.
 
-The run reports `BLOCKED` if an agent can't run, or if the same failure comes back three rounds in a row. Either way, changes are left uncommitted for you to review.
+The validator blocks on obvious problems, such as a missing requirement, a wrong result, or a weakened test, and can send the work back as many times as it needs to. Each time, it hands back a message and unit tests that fail because of the problem. Smaller points, such as style or structure, don't hold up approval. They go into `review-notes.md`, along with what was validated and what couldn't be checked, for code reviewers to pick up later.
+
+The run reports `BLOCKED` only if an agent can't run. Either way, changes are left uncommitted for you to review.
 
 ## Output
 
@@ -119,6 +122,16 @@ Each run is saved in the project you run it from:
   votes.md                the tally and reasons, without voter names
   design.md               the winning plan
   validation.md           the test command, which tests cover what, and each ruling and verdict
+  review-notes.md         what was validated, and notes for later code reviewers
 ```
 
 Commit `.superteam/` to keep the history, or add it to `.gitignore`.
+
+## Development
+
+```sh
+npm ci                  # needed once, for the check below
+npm run check:mermaid   # parses every Mermaid diagram in the repo's Markdown files
+```
+
+When you work on this repo in Claude Code, hooks in `.claude/settings.json` run the same check after each Markdown edit and before Claude finishes its turn, so a broken diagram goes back to Claude to fix. Using the plugin doesn't need any of this.

@@ -35,7 +35,7 @@ Reply with only the path you wrote.
 
 ## Voting
 
-Read every candidate plan the lead lists; your own is not among them. Check their claims against the codebase. Pick the one you would most want implemented, judged on fidelity to the verbatim prompt, correctness against the actual code, completeness, and simplicity.
+Read every candidate plan the lead lists; your own is not among them. Check their claims against the codebase. Pick the one you would most want implemented, judged on fidelity to the verbatim prompt, correctness against the actual code, completeness, and avoiding unnecessary complexity. Some complexity is necessary: count it against a plan only where the plan would meet the prompt just as well without it.
 
 Reply with exactly two lines:
 

@@ -1,0 +1,13 @@
+{
+  "name": "superteam",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "check:mermaid": "node scripts/check-mermaid.js"
+  },
+  "devDependencies": {
+    "jsdom": "31.2.0",
+    "mermaid": "12.4.1"
+  }
+}

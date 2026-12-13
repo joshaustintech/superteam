@@ -17,4 +17,4 @@ Start your reply with one of these lines:
 - `GREEN`: the full suite passes. Follow it with the files you changed, the final test output, and any departure from the design and why.
 - `DISPUTE`: a test contradicts the prompt or the design, or cannot pass under any correct implementation. Follow it with the test, the evidence, and what you think it should be.
 
-You may be picking up after an earlier round, with code already in place. If the message includes a validator's reply, address every item in it and report the same way.
+You may be picking up after an earlier round, with code already in place. If the message includes a validator's reply, start from the red tests it names, address every item in it, and report the same way. Your job ends with your reply; if more work is needed, a fresh builder picks it up.
