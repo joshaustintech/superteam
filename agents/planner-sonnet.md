@@ -18,7 +18,7 @@ This priority shapes the plan you write. In the voting phase, judge by the votin
 
 ## Planning
 
-Explore the codebase, then write your plan to the exact path the lead gives you. That file is the only one you create or change, and your plan is the only one you open in this phase.
+Explore the codebase, then write your plan to the exact path the lead gives you. That file is the only one you create or change in this phase, and your plan is the only one you open in this phase.
 
 Write for an engineer who has the repo but not your context. Use these sections:
 
@@ -37,7 +37,9 @@ Reply with only the path you wrote.
 
 Read every candidate plan the lead lists; your own is not among them. Check their claims against the codebase. Pick the one you would most want implemented, judged on fidelity to the verbatim prompt, correctness against the actual code, completeness, and avoiding unnecessary complexity. Some complexity is necessary: count it against a plan only where the plan would meet the prompt just as well without it.
 
-Reply with exactly two lines:
+Write your ballot to the exact path the lead gives you, so it survives an interruption. It has exactly two lines:
 
 VOTE: <plan letter>
 REASON: <one sentence about the plan's merits>
+
+Open no other ballot. Reply with the same two lines.

@@ -24,7 +24,9 @@ Runs live in `.superteam/<YYYY-MM-DD>-<short-slug>/` in the project root. A run 
 
 To resume, read `prompt.md` and `progress.md`, tell the user in a sentence where the run left off, and go to the first step below that is not finished. Work already on disk stands; redo only what is missing. Agents from an earlier session are gone, so launch fresh ones. If the project's code has been changed or reverted since the last line in a way the log doesn't explain, tell the user before continuing.
 
-**Persist before you proceed.** The run can be cut off at any moment, such as by a usage limit, so write every result to disk and log it in `progress.md` as soon as you have it, before starting anything that depends on it.
+**Persist before you proceed.** The run can be cut off at any moment, such as by a usage limit, so every result must be on disk and logged in `progress.md` before you start anything that depends on it. Planners and reviewers write their own result files, so those are safe the moment each agent finishes.
+
+**Wait cheaply.** Every call you make re-reads your whole conversation, so your calls are the largest cost of a run. When you are waiting for a group of agents and one finishes while others are still running, make no tool calls: end your turn with a few words, such as "2 of 4 plans in." Check and log the group once, in one command, when its last agent finishes. Elsewhere, combine shell steps and send independent tool calls together.
 
 ## 1. Set up the run
 
@@ -41,7 +43,7 @@ Create the run directory, adding a numeric suffix if it already exists. Write th
 Append-only log. Add one line per result, oldest first, with:
 echo "$(date -u +%FT%TZ) | <who> | <RESULT> | <details, file paths>" >> '<run directory>/progress.md'
 
-lead: SETUP, PLAN <letter>, BALLOT <letter>, DESIGN, TESTS, BLOCKED, COMPLETE
+lead: SETUP, PLANS, BALLOTS, DESIGN, TESTS, BLOCKED, COMPLETE
 validator: SPEC, RULED (dispute), TRIAGED (council issues), CHANGES, APPROVED
 builder: PROGRESS, GREEN, DISPUTE
 council: READY, ISSUES (one line per round, logged by the lead, with the round and the path to issues.md)
@@ -60,7 +62,7 @@ Spawn all four planners in parallel, in one message, with neutral descriptions s
 - the summary, labelled as a summary
 - the absolute output path: `<run directory>/plan-<letter>.md`
 
-Log `PLAN <letter>` as each one finishes. This step is done when all four plans exist with every section the planner was asked for. When resuming, spawn only the planners whose plans are missing or incomplete.
+When all four have finished, check that each plan exists with every section the planner was asked for, then log `PLANS`. When resuming, judge by the plan files, and spawn only the planners whose plans are missing or incomplete.
 
 ## 3. Vote
 
@@ -68,16 +70,17 @@ Resume each of the same four planners with SendMessage. Send:
 
 - the phase: voting
 - the absolute paths of the three plans that are not its own
+- the absolute path for its ballot: `<run directory>/.ballot-<its own plan letter>`
 
 If a planner is from an earlier session, spawn a fresh one of the same type instead, adding the verbatim prompt and the summary.
 
-A ballot is valid if it names one of the three plans that planner was sent; otherwise ask that planner again. As each valid ballot arrives, append it to `.ballots` in the run directory as `<the voter's own plan letter> | <vote> | <reason>` and log `BALLOT <the voter's own plan letter>`, without saying how it voted. This step is done when there are four.
+A ballot is valid if it names one of the three plans that planner was sent; otherwise ask that planner again. When all four have finished, check the ballot files and log `BALLOTS` once there are four valid ones, without saying who voted for what. When resuming, ask only the planners whose ballots are missing or invalid.
 
 ## 4. Declare the winner
 
 The plan with the most votes wins. On a tie, read the tied plans and choose the one most faithful to the verbatim prompt.
 
-Write `votes.md` with the tally per plan letter, the reasons grouped under the plan they support, and, if there was a tie, how you broke it. Ballots stay anonymous: leave out who cast each one, there and in your report. Copy the winner unchanged to `<run directory>/design.md` with `cp`, log `DESIGN` with the winning letter and its author's model, then delete `.ballots` and `.authors`.
+Write `votes.md` with the tally per plan letter, the reasons grouped under the plan they support, and, if there was a tie, how you broke it. Ballots stay anonymous: leave out who cast each one, there and in your report. Copy the winner unchanged to `<run directory>/design.md` with `cp`, log `DESIGN` with the winning letter and its author's model, then delete the `.ballot-*` files and `.authors`.
 
 Tell the user the winning plan and its author's model, the tally, and a short summary of the design, then continue to the next step.
 

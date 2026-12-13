@@ -75,7 +75,7 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | `planner-opus` | Opus | low | 1 | Use the fewest lines of code. |
 | `planner-sonnet` | Sonnet | high | 1 | Write the most readable code. |
-| `planner-haiku` | Haiku | extra high | 2 | Make invalid states impossible to represent, at any cost. |
+| `planner-haiku` | Haiku | medium | 2 | Make invalid states impossible to represent, at any cost. |
 
 The priorities apply to the plans, not to the votes. All planners vote by the same criteria: fidelity to the prompt, correctness, completeness, and no unnecessary complexity.
 
