@@ -1,6 +1,6 @@
 {
   "name": "superteam",
-  "description": "A team of agents that implements a feature from a prompt: planners compete and vote on a design, then it is built and validated against unit tests.",
+  "description": "A team of agents that implements a feature from a prompt: planners compete and vote on a design, it is built against unit tests, and a council reviews it.",
   "version": "0.1.0",
   "author": { "name": "Josh Austin" },
   "license": "Apache-2.0"
